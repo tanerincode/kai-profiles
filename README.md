@@ -15,7 +15,9 @@ A profile is a folder that declares everything a session starts with, and nothin
 
 ## Status
 
-Early. Each profile currently ships its `soul.md` only. The file layout and schema for the other five parts are being defined in [kai-bridge#421](https://github.com/tanerincode/kai-bridge/issues/421) and will land here when they are stable.
+Each profile is a folder of up to six files: `soul.md`, `role.md`, `tools.json`, `skills.json`, `memory.json`, `engine.json`. A file that is absent takes the Bridge's built-in default. The JSON parts are strict: an unknown key is refused. The schema is the Bridge's (`src/shared/sessions/profileParts.ts` in kai-bridge, from [#421](https://github.com/tanerincode/kai-bridge/issues/421)).
+
+This repository ships no `tools.json`: which MCP servers a profile may use depends on what each person has installed (a memory server above all), so the Bridge's built-in tool defaults apply. Add your own `tools.json` locally if you need one: MCP servers by name only (`mcp`), never an address or a key, and `connectors` as `all` or `none`.
 
 ## Profiles
 
